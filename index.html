@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klint Villarin — Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="bgCanvas"></canvas>
+    <div id="loader">
+        <div class="loader-ring"></div>
+        <div class="loader-ring r2"></div>
+        <p class="loader-text">LOADING...</p>
+    </div>
+    <!-- WELCOME ANIMATION -->
+    <div id="welcomeScreen">
+        <div class="wl-inner">
+            <div class="wl-scanline"></div>
+            <div class="wl-corner wl-tl"></div>
+            <div class="wl-corner wl-tr"></div>
+            <div class="wl-corner wl-bl"></div>
+            <div class="wl-corner wl-br"></div>
+            <p class="wl-init">SYSTEM ONLINE</p>
+            <h1 class="wl-title">WELCOME</h1>
+            <p class="wl-sub">TO KLINT'S PORTFOLIO</p>
+            <div class="wl-bar-wrap"><div class="wl-bar"></div></div>
+            <p class="wl-status">INITIALIZING...</p>
+        </div>
+    </div>
+    <!-- ELEGANT CURSOR injected by script.js -->
+    <div id="mediaModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-img" id="modalImg" alt="" style="display:none">
+        <video class="modal-vid" id="modalVid" controls style="display:none"></video>
+    </div>
+    <div class="floating-icons" aria-hidden="true">
+        <i class="fas fa-rocket"></i><i class="fas fa-brain"></i>
+        <i class="fas fa-satellite"></i><i class="fas fa-atom"></i><i class="fas fa-robot"></i>
+    </div>
+    <button class="chat-btn" aria-label="Open chat">&#128172;</button>
+    <div class="chat-box">
+        <div class="chat-header">&#9670; AI ASSISTANT &#9670;</div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <input type="text" id="chatInput" placeholder="ENTER QUERY..." autocomplete="off">
+    </div>
+    <header id="navbar">
+        <div class="logo">KV</div>
+        <nav id="navMenu">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">CS Projects</a>
+            <a href="#experience">CS Experience</a>
+            <a href="#gallery">CS Gallery</a>
+            <a href="#videos">Videos</a>
+        </nav>
+        <div class="nav-actions">
+            <button id="themeToggle" aria-label="Toggle theme" title="Toggle Light/Dark Mode">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="profile-wrap">
+                <div class="profile-ring-wrap">
+                    <img id="profilePreview" src="Graduation.jpeg" class="profile-img" alt="Klint Villarin"
+                         onerror="this.src='https://ui-avatars.com/api/?name=KV&background=003a44&color=00e5ff&size=200'">
+                </div>
+                <div class="profile-btns">
+                    <label for="uploadProfile" class="btn btn-cyan btn-sm"><i class="fas fa-upload"></i> Upload</label>
+                    <input type="file" id="uploadProfile" accept="image/*" hidden>
+                    <button id="deleteProfile" class="btn btn-red btn-sm"><i class="fas fa-trash"></i> Delete</button>
+                </div>
+            </div>
+            <div class="hero-text">
+                <span class="eyebrow"></span>
+                <h1 class="glitch" data-text="Klint Villarin">Klint Villarin</h1>
+                <p class="typing-row">
+                    <span>CETA DEPARTMENT &nbsp;·&nbsp;</span>
+                    <span id="typing"></span>
+                    <span class="blink">_</span>
+                </p>
+                <p class="sub-role">Computer Science Student &nbsp;&#9670;&nbsp; Web Developer &nbsp;&#9670;&nbsp; AI Enthusiast</p>
+                <div class="hero-btns">
+                    <a href="#projects" class="btn btn-cyan"><i class="fas fa-eye"></i> View Work</a>
+                    <a href="#" class="btn btn-outline"><i class="fas fa-download"></i> Resume</a>
+                    <a href="#about" class="btn btn-ghost"><i class="fas fa-user"></i> About</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="about" class="fade-in">
+        <div class="sec-inner center-text">
+            <span class="eyebrow"></span>
+            <h2>About Me</h2>
+            <p class="about-p">I am passionate about developing clean, responsive, and user-focused websites. I continuously refine my expertise in HTML, CSS, and JavaScript, with a strong commitment to writing efficient, maintainable code and delivering high-quality web experiences..</p>
+        </div>
+    </section>
+    <section id="main-content" class="fade-in">
+        <div class="two-col-wrap">
+            <div class="col-left">
+                <div id="skills">
+                    <span class="eyebrow"></span>
+                    <h2>Technical Skills</h2>
+                    <div class="skills-list">
+                        <div class="skill-row-wrap">
+                            <div class="skill-meta"><span class="s-label">JavaScript</span><span class="s-pct">95%</span></div>
+                            <div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div>
+                        </div>
+                        <div class="skill-row-wrap">
+                            <div class="skill-meta"><span class="s-label">Python</span><span class="s-pct">80%</span></div>
+                            <div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div>
+                        </div>
+                        <div class="skill-row-wrap">
+                            <div class="skill-meta"><span class="s-label">HTML / CSS</span><span class="s-pct">99%</span></div>
+                            <div class="bar-bg"><div class="bar-fill" style="width:90%"></div></div>
+                        </div>
+                    </div>
+                    <!-- TECH LOGOS -->
+                    <div class="tech-logos">
+                        <div class="tech-badge" title="JavaScript">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+                            <span>JavaScript</span>
+                        </div>
+                        <div class="tech-badge" title="Python">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+                            <span>Python</span>
+                        </div>
+                        <div class="tech-badge" title="HTML5">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5">
+                            <span>HTML5</span>
+                        </div>
+                        <div class="tech-badge" title="CSS3">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3">
+                            <span>CSS3</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mini-proj-wrap">
+                    <span class="eyebrow"></span>
+                    <div class="mini-proj-header">
+                        <h2>Recent Projects</h2>
+                        <button class="btn btn-cyan btn-sm" id="addProjectBtn"><i class="fas fa-plus"></i> Add</button>
+                    </div>
+                    <div id="miniProjList">
+                        <!-- dynamic cards injected by script.js -->
+                    </div>
+                    <!-- Add/Edit Modal -->
+                    <div id="projModal" class="mini-modal">
+                        <div class="mini-modal-box">
+                            <span class="eyebrow"></span>
+                            <input type="text" id="projModalName" class="mini-modal-input" placeholder="Project Name" maxlength="50">
+                            <textarea id="projModalDesc" class="mini-modal-input" placeholder="Short description..." rows="3" maxlength="140"></textarea>
+                            <div class="mini-modal-actions">
+                                <button class="btn btn-cyan btn-sm" id="projModalSave"><i class="fas fa-check"></i> Save</button>
+                                <button class="btn btn-ghost btn-sm" id="projModalCancel">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-right" id="experience">
+                <span class="eyebrow"></span>
+                <h2>Experience</h2>
+                <ul class="tl-list">
+                    <li class="tl-item">
+                        <div class="tl-dot" tabindex="0" role="button" aria-expanded="true" title="Click to expand/collapse"></div>
+                        <div class="tl-card">
+                            <h3>Frontend Developer</h3>
+                            <span class="tl-yr">2025</span>
+                            <p>Freelance — Built responsive UI components and dynamic dashboards, optimizing performance and delivering seamless user experiences across devices.</p>
+                        </div>
+                    </li>
+                    <li class="tl-item">
+                        <div class="tl-dot" tabindex="0" role="button" aria-expanded="true" title="Click to expand/collapse"></div>
+                        <div class="tl-card">
+                            <h3>Frontend Developer</h3>
+                            <span class="tl-yr">2025</span>
+                            <p>Freelance — Collaborated with clients to develop tailored, responsive web interfaces and dashboards, translating business needs into functional digital solutions.</p>
+                        </div>
+                    </li>
+                    <li class="tl-item">
+                        <div class="tl-dot" tabindex="0" role="button" aria-expanded="true" title="Click to expand/collapse"></div>
+                        <div class="tl-card">
+                            <h3>Web Developer Intern</h3>
+                            <span class="tl-yr">2024</span>
+                            <p>PUBG Developer — Enhanced web applications by improving performance, usability, and efficiency, contributing to seamless user experiences.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <section id="services" class="fade-in">
+        <div class="sec-inner center-text">
+            <span class="eyebrow"></span>
+            <h2>What I Do</h2>
+            <div class="svc-grid">
+                <div class="svc-card"><i class="fas fa-code svc-icon"></i><h3>Web Development</h3><p>Built responsive, modern websites with clean, efficient, and maintainable code.</p></div>
+                <div class="svc-card"><i class="fas fa-robot svc-icon"></i><h3>AI Integration</h3><p>Engineered intelligent systems using AI to address real-world challenges.</p></div>
+                <div class="svc-card"><i class="fas fa-layer-group svc-icon"></i><h3>UI Optimization</h3><p>Engineered fast, smooth, and engaging experiences that enhance user interaction.</p></div>
+            </div>
+        </div>
+    </section>
+    <section id="projects" class="fade-in">
+        <div class="sec-inner">
+            <span class="eyebrow"></span>
+            <div class="proj-block">
+                <div class="proj-head">
+                    <h2>AI SaaS Platform</h2>
+                    <div class="proj-upload-btns">
+                        <label for="uploadSaasImg" class="btn btn-cyan btn-sm"><i class="fas fa-image"></i> Image</label>
+                      
+                    </div>
+                </div>
+                <input type="file" id="uploadSaasImg" accept="image/*" multiple hidden>
+                
+                <div class="proj-grid" id="saasMedia"></div>
+            </div>
+            <div class="proj-block">
+                <div class="proj-head">
+                    <h2>Workout AI Tracker</h2>
+                    <div class="proj-upload-btns">
+                        <label for="uploadWorkoutImg" class="btn btn-cyan btn-sm"><i class="fas fa-image"></i> Image</label>
+                    
+                    </div>
+                </div>
+                <input type="file" id="uploadWorkoutImg" accept="image/*" multiple hidden>
+               
+                <div class="proj-grid" id="workoutMedia"></div>
+            </div>
+            <div class="proj-block">
+                <div class="proj-head">
+                    <h2>Certification System</h2>
+                    <div class="proj-upload-btns">
+                        <label for="uploadCertImg" class="btn btn-cyan btn-sm"><i class="fas fa-image"></i> Image</label>
+                       
+                    </div>
+                </div>
+                <input type="file" id="uploadCertImg" accept="image/*" multiple hidden>
+                
+                <div class="proj-grid" id="certMedia"></div>
+            </div>
+        </div>
+    </section>
+    <section id="gallery" class="fade-in">
+        <div class="sec-inner center-text">
+            <span class="eyebrow"></span>
+            <h2>CS Gallery</h2>
+            <!-- Upload button -->
+            <div class="gallery-upload-bar">
+                <label for="galleryImgUpload" class="btn btn-cyan btn-sm"><i class="fas fa-image"></i> Upload Image</label>
+                <input type="file" id="galleryImgUpload" accept="image/*" multiple hidden>
+            </div>
+            <div class="gallery-wrap">
+                <button class="g-btn g-prev" aria-label="Previous">&#10094;</button>
+                <div class="gallery-viewport">
+                    <div class="gallery-track">
+                        <div class="gallery-img-slide">
+                            <img src="ALLpic 1.jpeg" alt="Gallery 1" onerror="this.closest('.gallery-img-slide').remove()">
+                            <button class="gallery-del-btn">DEL</button>
+                        </div>
+                        <div class="gallery-img-slide">
+                            <img src="ALL PIC 2.jpeg" alt="Gallery 2" onerror="this.closest('.gallery-img-slide').remove()">
+                            <button class="gallery-del-btn">DEL</button>
+                        </div>
+                        <div class="gallery-img-slide">
+                            <img src="ALL PIC 3.jpeg" alt="Gallery 3" onerror="this.closest('.gallery-img-slide').remove()">
+                            <button class="gallery-del-btn">DEL</button>
+                        </div>
+                        <div class="gallery-img-slide">
+                            <img src="ALL PIC HANAP PAS 10 PANAS.jpeg" alt="Gallery 4" onerror="this.closest('.gallery-img-slide').remove()">
+                            <button class="gallery-del-btn">DEL</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="g-btn g-next" aria-label="Next">&#10095;</button>
+            </div>
+            <p class="gallery-counter" id="galleryCounter"></p>
+        </div>
+    </section>
+
+    <!-- ─── VIDEO SECTION — own unique IDs ─────────────────── -->
+    <section id="videos" class="fade-in">
+        <div class="sec-inner">
+            <span class="eyebrow"></span>
+            <div class="proj-block">
+                <div class="proj-head">
+                    <h2>Videos</h2>
+                    <div class="proj-upload-btns">
+                        <!-- UNIQUE id: uploadVidMain -->
+                        <label for="uploadVidMain" class="btn btn-outline btn-sm">
+                            <i class="fas fa-film"></i> Upload Video
+                        </label>
+                    </div>
+                </div>
+                <input type="file" id="uploadVidMain" accept="video/*" multiple hidden>
+                <!-- UNIQUE container id: vidMainMedia -->
+                <div class="proj-grid" id="vidMainMedia"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&#9670; 2026 &nbsp;KLINT VILLARIN&nbsp; &#9670; &nbsp;ALL RIGHTS RESERVED&nbsp; &#9670;</p>
+        <div class="social-row">
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i> GitHub</a>
+            <a href="#" aria-label="Email"><i class="fas fa-envelope"></i> Email</a>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
